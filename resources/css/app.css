@@ -1,0 +1,319 @@
+@import 'tailwindcss';
+
+@source '../views/**/*.blade.php';
+@source '../../app/**/*.php';
+@source '../../vendor/livewire/**/*.blade.php';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Figtree', system-ui, sans-serif;
+    
+    --color-cafe-cream: #fdfcf9;
+    --color-cafe-tint: #f5f0e6;
+    --color-cafe-ink: #1f1d1a;
+    --color-cafe-muted: #6e685f;
+    --color-cafe-line: #e8e2d5;
+    
+    --color-cafe-black: #111111;
+    --color-cafe-black-light: #262626;
+    --color-cafe-black-dark: #000000;
+    
+    --color-cafe-orange: #dc692f;
+    --color-cafe-orange-hover: #c45620;
+    --color-cafe-orange-soft: rgba(220, 105, 47, 0.12);
+}
+
+@keyframes hero-bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(8px); }
+    60% { transform: translateY(4px); }
+}
+
+.animate-hero-bounce {
+    animation: hero-bounce 2.2s infinite ease-in-out;
+}
+
+.cafe-custom-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 14px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important;
+    font-family: 'Figtree', system-ui, sans-serif !important;
+    padding: 2px !important;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 100ms;
+}
+
+.reveal-delay-2 {
+    transition-delay: 200ms;
+}
+
+.reveal-delay-3 {
+    transition-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+.btn-tactile {
+    position: relative;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+                background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: pointer;
+}
+
+.btn-tactile:active {
+    transform: translateY(1.5px) scale(0.97) !important;
+}
+
+.btn-artisan-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg, #222222 0%, #0a0a0a 100%);
+    color: #ffffff !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+        0 6px 16px -2px rgba(0, 0, 0, 0.5),
+        0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                background 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn-artisan-primary::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -80%;
+    width: 45%;
+    height: 200%;
+    background: linear-gradient(
+        90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.32), 
+        transparent
+    );
+    transform: rotate(25deg);
+    transition: transform 0.8s ease;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.btn-artisan-primary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #333333 0%, #171717 100%);
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 12px 26px -2px rgba(0, 0, 0, 0.6),
+        0 4px 8px -2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-artisan-primary:hover::after {
+    transform: translateX(450%) rotate(25deg);
+}
+
+.btn-artisan-primary:active {
+    transform: translateY(1.5px) scale(0.97);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.35),
+        0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-artisan-glass {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(18, 22, 20, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    color: #ffffff !important;
+    box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn-artisan-glass::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
+    pointer-events: none;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.btn-artisan-glass:hover {
+    transform: translateY(-2px);
+    background: rgba(18, 22, 20, 0.62);
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.btn-artisan-glass:hover::after {
+    opacity: 1;
+}
+
+.btn-artisan-glass:active {
+    transform: translateY(1.5px) scale(0.97);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.btn-artisan-terracotta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(180deg, #e77339 0%, #c85a23 100%);
+    color: #ffffff !important;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 6px 18px -2px rgba(220, 105, 47, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+                background 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn-artisan-terracotta:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #f07f46 0%, #d56328 100%);
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 12px 26px -2px rgba(220, 105, 47, 0.6);
+}
+
+.btn-artisan-terracotta:active {
+    transform: translateY(1.5px) scale(0.97);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.arrow-icon-x {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.group:hover .arrow-icon-x,
+.btn-artisan-primary:hover .arrow-icon-x,
+.btn-artisan-glass:hover .arrow-icon-x,
+.btn-artisan-terracotta:hover .arrow-icon-x,
+.artisan-link-underline:hover .arrow-icon-x,
+.theme-selector-btn:hover .arrow-icon-x {
+    transform: translateX(4px);
+}
+
+.arrow-icon-y {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+.group:hover .arrow-icon-y,
+.btn-artisan-primary:hover .arrow-icon-y {
+    transform: translateY(4px);
+}
+
+.arrow-y-bounce {
+    display: inline-block;
+    animation: micro-bounce-down 2s infinite ease-in-out;
+}
+
+@keyframes micro-bounce-down {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+}
+
+.artisan-link-underline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none !important;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.artisan-link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: currentColor;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.artisan-link-underline:hover::after {
+    width: 100%;
+}
+
+.artisan-link-underline:active {
+    transform: translateY(1px);
+}
+
+.card-tactile {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-tactile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.08);
+}
+
+.card-tactile:active {
+    transform: translateY(0) scale(0.99);
+}
